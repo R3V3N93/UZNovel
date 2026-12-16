@@ -78,7 +78,7 @@ Class UZNovelHandler : EventHandler
         Book bookToRead = FindBook(what);
         if(!bookToRead)
         {
-            Debug.LogWarning("StartBook() : Could not find book \cf"..what.."\c-. Loading Error Book instead.");
+            console.printf("StartBook() : Could not find book \cf"..what.."\c-. Loading Error Book instead.");
             bookToRead = FindBook("__ERROR__BOOK__");
         }
         curBook = bookToRead;
