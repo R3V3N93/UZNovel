@@ -78,7 +78,7 @@ Class UZNovelHandler : EventHandler
         Book bookToRead = FindBook(what);
         if(!bookToRead)
         {
-            console.printf("StartBook() : Could not find book \cf"..what.."\c-. Loading Error Book instead.");
+            console.printf("StartBook() : Could not find book \cf"..what.."\c-. Please check if book's name is correct, as well as its case-sensitivity.");
             bookToRead = FindBook("__ERROR__BOOK__");
         }
         curBook = bookToRead;

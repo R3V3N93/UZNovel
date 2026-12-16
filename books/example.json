@@ -80,7 +80,9 @@
                         "State":-1,
                         "IsSpeaker":true
                     }
-                ]
+                ],
+                "ACS": "Test",
+                "ACSargs": [1, 2, 3]
             },
             {
                 "Text":"Ah~ If we're being technical, what our master has planned apparently isn't one of the City's taboos.",
