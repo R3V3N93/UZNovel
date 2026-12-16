@@ -67,6 +67,7 @@ extend class UZNovelHandler
                 JsonArray  removeJson         = JsonArray (pageObj.get("Remove"));
                 JsonArray  highlightJson      = JsonArray (pageObj.get("Highlight"));
                 JsonElement ACSJson           = pageObj.get("ACS");
+                JsonArray ACSArgsJson         = JsonArray (pageObj.get("ACSargs"));
                 
                 // BG
                 if(bgJson)
@@ -242,7 +243,28 @@ extend class UZNovelHandler
                     {
                         Debug.LogError("LoadBooks() : At Page "..(j+1).." : ACS is defined but is not string nor int");
                     }
+                    if(ACSArgsJson)
+                    {
+                        if(ACSArgsJson is 'JsonArray')
+                        {
+                            JsonArray acsargsarray = JsonArray(ACSArgsJson);
+                            if(acsargsarray.Size() != 0) 
+                            {
+                                for(int i = 0; i < Clamp(acsargsarray.Size(), 1, 3); i++)
+                                {
+                                    // TODO : Currently this does not care whether acsargsarray.Get(i) is actually a number or not.
+                                    page.acs.param[i] = JsonDouble(acsargsarray.Get(i)).asInt(); 
+                                }
+                            }
+                            
+                        }
+                        else
+                        {
+                            Debug.LogError("LoadBooks() : At Page "..(j+1).." : ACS args is defined but is not array");
+                        }
+                    }
                 }
+                
 
                 Debug.LogDebug("LoadBook(): From \cf"..fileName.."\c-\n   Loaded Page "..(j+1)..":\n     "..page.Serialize());
                 pages.push(page);

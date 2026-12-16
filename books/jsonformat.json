@@ -93,11 +93,9 @@
                 ],
                 // ACS script
                 // If defined, given ACS script is executed upon entering this page
-                // Could be defined either with string or int.
-                // Below stated both versions but keep in mind that
-                // Only one on the top is read and the others are ignored. 
+                // Args are given with an int array size of 3.
                 "ACS": "MyScript",
-                "ACS": 69,
+                "ACSargs": [1, 2, 3]
             }
         ]
     }

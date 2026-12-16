@@ -116,7 +116,7 @@ extend class UZNovelHandler
 
         // ACS
         // if no acs script, it won't do anything
-        curRealPage.pageACS.Execute();
+        curRealPage.acs.Execute();
         
         // Characters block
         // 'Directive's are the name of each Characters block's item.

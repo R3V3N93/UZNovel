@@ -38,18 +38,22 @@ struct PageACS
 
     int param[3];
 
-    void Execute()
+    play void Execute()
     {
-        if(name != "")
+        if(!(gamestate & GS_LEVEL)) return; // if it's not possible to execute ACS then stop
+        if(name != "")  
         {
-            ACS_NamedExecute(name, 0, param[0], param[1], param[2]);
+            players[0].mo.ACS_NamedExecute(name, 0, param[0], param[1], param[2]);
             Debug.LogDebug("UZNovel : Executed script "..name);
         }
-        else if(0 < index && index < 32768)
+        
+        // TODO : Relive normal ACS number id
+
+        /*else if(0 < index && index < 32768) 
         {
-            ACS_Execute(index, 0, param[0], param[1], param[2]);
-            Debug.LogDebug("UZNovel : Executed script "..index)
-        }
+            players[0].mo.ACS_Execute(index, 0, param[0], param[1], param[2]);
+            Debug.LogDebug("UZNovel : Executed script "..index);
+        }*/
     }
 
     string Serialize()

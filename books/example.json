@@ -64,7 +64,9 @@
                         "State":-1,
                         "IsSpeaker":true
                     }
-                ]
+                ],
+                "ACS": "This is never meant to be executed",
+                "ACSargs": [1, 2, 3]
             },
             {
                 "Text":"You dare... interrupt me just as I was engraving the Yummer... You must be out of your...",
