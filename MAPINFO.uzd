@@ -1,4 +1,4 @@
 gameinfo
 {
-    AddEventHandlers = "DebugInfo", "UZNovelHandler", "JsonLoaderTest"
+    AddEventHandlers = "DebugInfo", "UZNovelHandler"/*, "JsonLoaderTest"*/
 }

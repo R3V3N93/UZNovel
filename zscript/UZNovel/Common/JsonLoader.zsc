@@ -269,7 +269,7 @@ struct JsonLoader
             return defValue;
         }
 
-        JsonNumber values[2] = {JsonNumber(arr.Get(0)), JsonNumber(arr.Get(1))}
+        JsonNumber values[2] = {JsonNumber(arr.Get(0)), JsonNumber(arr.Get(1))};
         if(!values[0] || !values[1])
         {
             string err = "GetVector2() : Given Vector2 does not contain numbers as values.";
@@ -282,7 +282,7 @@ struct JsonLoader
             return defValue;
         }
 
-        return (values[0], values[1]);
+        return (values[0].ToDouble(), values[1]);
     }
 }
 
