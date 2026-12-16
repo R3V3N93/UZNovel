@@ -40,7 +40,7 @@ struct PageACS
 
     play void Execute()
     {
-        if(!(gamestate & GS_LEVEL)) return; // if it's not possible to execute ACS then stop
+        if(gamestate != GS_LEVEL) return; // if it's not possible to execute ACS then stop
         if(name != "")  
         {
             players[0].mo.ACS_NamedExecute(name, 0, param[0], param[1], param[2]);
@@ -59,7 +59,7 @@ struct PageACS
     string Serialize()
     {
         string s = "[";
-        s.AppendFormat("sound = "..name..", ");
+        s.AppendFormat("name = "..name..", ");
         s.AppendFormat("index = "..index..", ");
         s.AppendFormat("param = ["..param[0]..", "..param[1]..", "..param[2].."]");
         s.AppendFormat("]");
