@@ -69,7 +69,12 @@ extend class UZNovelHandler
 
         // BG
         if(curRealPage.bg.IsValid()) stage.bg = curRealPage.bg;
-        else if(curRealpage.bg.IsNull()) stage.bg = Texman.CheckForTexture("");
+        else if(!curRealpage.bg.Exists()) stage.bg = Texman.CheckForTexture("");
+        /*console.printf("curRealPage.bg test"..
+            "\nIsExists() : "..curRealPage.bg.Exists()..
+            "\nIsValid() : "..curRealPage.bg.IsValid()..
+            "\nIsNull() : "..curRealPage.bg.IsNull()
+        );*/
         
         // Text pivot
         if(curRealPage.textPivot & PIVOT_LEFT)   stage.textPos.x = config.textBox_TopLeft.x;
@@ -182,6 +187,8 @@ extend class UZNovelHandler
             if(curDirective.speaker) tempSpeakers.Push(curCharacter.curName);
 
             Debug.LogDebug("GoNextPage() : Current Stage Setup\n    Characters size = "..stage.characters.Size().."\n    Speakers = "..stage.speakers.."\n    textTimerCoefficient = "..stage.textTimerCoefficient.."\n    text = \""..stage.text.."\"");
+            
+            
         }
 
         // Highlight

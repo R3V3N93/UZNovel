@@ -36,10 +36,21 @@
                 ]
             },
             {
-                "BG": "",
+                "ACS":"Test"
+            },
+            {
                 "Text": "Please check the console log.",
                 "TextPivot":["Middle", "Center"],
                 "Time": 35
+            },
+            {
+                "BG": "",
+                "Text": "xd",
+                "TextPivot":["Middle", "Center"],
+                "Time": 35
+            },
+            {
+                "ACS":"Test"
             }
         ]
     }

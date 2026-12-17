@@ -81,7 +81,7 @@ extend class UZNovelHandler
                     }
                     else 
                     {
-                        page.bg.SetNull();
+                        page.bg.SetInvalid();
                     }
                 }
                 
