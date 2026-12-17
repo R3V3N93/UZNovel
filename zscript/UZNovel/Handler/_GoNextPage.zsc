@@ -68,6 +68,7 @@ extend class UZNovelHandler
 
         // BG
         if(curRealPage.bg.IsValid()) stage.bg = curRealPage.bg;
+        else if(curRealpage.bg.IsNull()) stage.bg = Texman.CheckForTexture("");
         
         // Text pivot
         if(curRealPage.textPivot & PIVOT_LEFT)   stage.textPos.x = config.textBox_TopLeft.x;

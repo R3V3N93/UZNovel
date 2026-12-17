@@ -72,10 +72,17 @@ extend class UZNovelHandler
                 // BG
                 if(bgJson)
                 {
-                    TextureID tex = Texman.CheckForTexture(bgJson.s);
-                    if(tex.IsValid() == false) // TODO : Put error texture upon false
-                        Debug.LogWarning("LoadBooks(): At Page "..(j+1).."  of Book "..(i+1)..": Property \cfBG\c-'s graphic is not valid. Make sure you input correct directory or the graphic's file is there");
-                    page.bg = tex;
+                    if(bgJson.s != "")
+                    {
+                        TextureID tex = Texman.CheckForTexture(bgJson.s);
+                        if(tex.IsValid() == false) // TODO : Put error texture upon false
+                            Debug.LogWarning("LoadBooks(): At Page "..(j+1).."  of Book "..(i+1)..": Property \cfBG\c-'s graphic is not valid. Make sure you input correct directory or the graphic's file is there");
+                        page.bg = tex;
+                    }
+                    else 
+                    {
+                        page.bg.SetNull();
+                    }
                 }
                 
                 // CG
