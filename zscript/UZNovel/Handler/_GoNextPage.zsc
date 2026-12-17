@@ -64,7 +64,8 @@ extend class UZNovelHandler
                 stage.text.AppendFormat("\n");
         }
         stage.textLines = text.Count();
-        stage.textTimerCoefficient = stage.text.Length() * 1.0 / (curRealPage.time * 1.0);
+        if(curRealPage.time > 0)
+            stage.textTimerCoefficient = stage.text.Length() * 1.0 / (curRealPage.time * 1.0);
 
         // BG
         if(curRealPage.bg.IsValid()) stage.bg = curRealPage.bg;
@@ -218,5 +219,8 @@ extend class UZNovelHandler
 
             tempSpeakers.Clear();
         }
+
+        // if Time is not given, this page is auto skipped
+        if(curRealPage.time == 0) GoNextPage(curPage + 1);
     }
 }
