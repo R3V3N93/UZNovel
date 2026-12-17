@@ -48,7 +48,8 @@
         "Name": "Book's name.",
         "Pages":
         [
-            {
+            {   
+                // If "BG":"", it removes the bg on stage.
                 "BG":"Background img.",
                 "CG":
                 [
